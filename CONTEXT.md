@@ -1,7 +1,7 @@
 # CONTEXT.md — Contexto del proyecto para IAs y desarrolladores
 
 > **Lee este archivo primero.** Es un resumen de orientación rápida (mapa, no el territorio).
-> La fuente de verdad detallada está en `docs/01`–`docs/05`. Si este resumen contradice a
+> La fuente de verdad detallada está en `docs/01`–`docs/06`. Si este resumen contradice a
 > esos documentos, prevalecen ellos (ver §13). Actualiza este archivo cuando cambie una
 > decisión relevante.
 >
@@ -10,7 +10,7 @@
 > | Producto | SaaS multi-inquilino de agenda y analítica para negocios locales (nombre por definir) |
 > | Nombre en repo/carpeta | `Sommi-Total` (remoto: `frankysuperg/summi`) |
 > | Idioma del producto | Español de México (`es-MX`), moneda MXN |
-> | Estado | **Fase de documentación: todavía no hay código** (ver §2) |
+> | Estado | Sprint 2: sitio público, reserva sin pago en línea y gestión de citas por enlace (ver §2) |
 > | Actualizado | 2026-12-18 |
 
 ---
@@ -41,17 +41,16 @@ inventario, CRM completo, ni sistema de facturación CFDI.
 
 | Hecho | Detalle |
 |---|---|
-| Código | **No existe aún.** Sin `package.json`, sin migraciones, sin tests. Todo es documentación de diseño. |
-| Rama actual | `Documentation`, basada en el único commit `df269c7 "Initial commit"`. |
-| `README.md` raíz | Portada breve del proyecto que enlaza a este `CONTEXT.md` y a `docs/`. La orientación detallada vive aquí y en `docs/`. |
+| Código | `apps/web/` incluye el panel, el alta asistida, `/b/[slug]`, `/cita`, `/api/reservas` y el worker de correos. `packages/db/` contiene migraciones, `withTenant` y pruebas SQL. Pruebas HTTP en `tests/acceso.mjs`, `tests/panel.mjs` y `tests/reservas.mjs`. |
+| Rama de trabajo | `Documentation`. |
+| `README.md` raíz | Arranque local, cuentas ficticias y verificación. |
 | `docs/01`–`05` | Documentos de diseño v0.x en borrador. **Están sin versionar** (`?? docs/` en `git status`). |
 | `inspo_imgs/ui_kit_example.jpg` | Referencia visual "Soft UI Kit" (ver §12). También sin versionar. |
 | Remoto | `origin` → `github.com:frankysuperg/summi.git`; `main` ya está publicado en el remoto. |
-| Stack tecnológico | **Sin decidir** (framework web, hosting, correo, colas…). Solo hay decisiones de datos/behavior derivadas de los RNF; ver DA-01…DA-08 en §11. |
+| Stack local | PostgreSQL 16, Redis 7 y Mailpit en Docker. Diseño y destinos de producción diferidos: `docs/06-arquitectura.md`. |
 
-Consecuencia práctica para cualquier IA/desarrollador: **no asumas un stack**. Antes de
-escribir código hay que cerrar las decisiones DA-01…DA-08 y producir el documento de
-arquitectura (ver §13, referencias rotas).
+En una base local nueva: `docker compose up -d db` y `python packages/db/migrar.py`.
+El ejecutor guarda la huella de cada migración aplicada y no borra ni adopta esquemas anteriores.
 
 ---
 
@@ -64,6 +63,7 @@ arquitectura (ver §13, referencias rotas).
 | `03-modelo-datos.md` (~142 KB) | Modelo relacional PostgreSQL 15+: **33 tablas**, enums, restricciones/triggers, vistas, consultas de analítica, RLS y funciones `SECURITY DEFINER`, retención, decisiones MD-01…MD-08 | v0.2, borrador |
 | `04-marco-legal.md` (~40 KB) | Marco legal mexicano aplicable (LFPDPPP 2025, LFPC, NMX-COE-001-SCFI-2018, CFF, Código de Comercio), matriz de cumplimiento, brechas corregidas, validaciones externas V-01…V-10 | v0.1, borrador informativo (no sustituye asesoría legal) |
 | `05-diagramas-secuencia.md` (~63 KB) | 11 flujos críticos en Mermaid (reserva, concurrencia, pago/webhook, reembolsos/contracargos, cobro, OAuth, alta, ARCO, vulneraciones, baja) + matriz de pruebas sugeridas | v0.1, borrador |
+| `06-arquitectura.md` | Arquitectura, roles SQL, 15 ADR y entorno local sin servicios de pago | v0.2 |
 
 **Jerarquía de verdad:** `01` (funcional) y `03` (datos) mandan sobre `05` (diagramas,
 que son derivados). `02` define cómo se verifica; `04` mapea obligaciones legales a
@@ -391,23 +391,16 @@ Datos de referencia para pruebas de rendimiento: 1 negocio con 24 meses de histo
 
 ### Decisiones de modelo (`docs/03` §12)
 MD-02 (pago tardío/contracargo), MD-03 (venta directa sin tabla propia) y MD-04
-(snapshots) están **cerradas**. Abiertas: MD-01 auth gestionada vs propia (depende de
-DA-01), MD-05 momento en que MP informa su comisión, MD-06 token de gestión por HMAC
-vs aleatorio cifrado, MD-07 plazo de bóveda, MD-08 calendario de días hábiles ARCO.
+(snapshots) están **cerradas**. MD-01, MD-06 y MD-08 tienen diseño en `docs/06`:
+autenticación propia, enlaces derivados y calendario fijo. Quedan validaciones externas
+sobre las comisiones del proveedor y el plazo de la bóveda (MD-05 y MD-07).
 
-### Decisiones de arquitectura — **todas abiertas (DA-01…DA-08, `docs/02` §16)**
-DA-01 hosting app+BD (p. ej. Vercel/Supabase/Neon/Railway) · DA-02 proveedor de correo
-transaccional (Resend/Postmark/SES…) · DA-03 colas y jobs (cron/Redis/Postgres) ·
-DA-04 almacén de rate-limit y tiempo real · DA-05 almacenamiento de imágenes/CDN ·
-DA-06 error tracking y monitoreo sintético · DA-07 cifrado/KMS de credenciales MP ·
-DA-08 región de datos, respaldos y lista de subprocesadores. El documento de
-arquitectura (`docs/06-arquitectura.md`) **aún no existe** (ver §13).
+### Decisiones de arquitectura
+Consultar los ADR de `docs/06-arquitectura.md`; el ADR-15 describe el desarrollo local gratuito.
 
 ### Otros huecos conocidos
 - **Nombre del producto por definir** en todos los documentos (repo: Sommi-Total).
-- El `README.md` raíz es solo portada: enlaza a este `CONTEXT.md` y a `docs/`.
-- No existen aún: esquema SQL/migraciones, seed de datos de referencia, ADRs,
-  runbooks, `.env.example`, pipeline CI.
+- La operación de altas es por comando local. `pnpm db:demo` prepara `/b/casa-oliva`. Siguen la agenda, los clientes, los movimientos y después Mercado Pago.
 
 ---
 
@@ -439,12 +432,7 @@ carga/vacío/error siempre en español, es-MX con `$1,250.00` y horas 12 h con a
 5. `docs/05` solo el flujo que se vaya a implementar.
 6. `docs/04` cuando la tarea toque datos personales, textos legales, pagos o retención.
 
-**Referencias rotas a tener en cuenta:** `docs/05` dice que las decisiones de
-arquitectura están en `docs/06-arquitectura.md`, pero ese archivo **no existe** aún;
-`docs/01` §13 y `docs/02` §16 citan el documento de arquitectura como `docs/05-*`.
-Traducción: la arquitectura está pendiente de escribirse y de numerarse. No trates
-ningún nombre de ruta/función/job de `docs/05` como contrato final: lo vinculante es
-el comportamiento, las reglas RN y el modelo de `docs/03`.
+7. `docs/06-arquitectura.md` para implementar y probar los flujos en local.
 
 ---
 
