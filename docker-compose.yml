@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16
+    container_name: sommi-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sommi
+    ports:
+      - "5432:5432"
+    volumes:
+      - sommi_pgdata:/var/lib/postgresql/data
+      - ./packages/db/docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sommi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: sommi-redis
+    ports:
+      - "6379:6379"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: sommi-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  sommi_pgdata:

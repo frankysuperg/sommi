@@ -1,0 +1,20 @@
+{
+  "name": "sommi-total",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "local:init": "node scripts/local.mjs",
+    "negocio:alta": "node --env-file=apps/web/.env.local apps/web/scripts/alta.ts",
+    "dev": "pnpm --filter @sommi/web dev",
+    "build": "pnpm --filter @sommi/web build",
+    "db:seed": "pnpm --filter @sommi/web seed",
+    "db:demo": "node apps/web/scripts/seed.ts --publico",
+    "jobs:run": "pnpm --filter @sommi/web jobs",
+    "jobs:loop": "pnpm --filter @sommi/web jobs --loop",
+    "check": "pnpm --filter @sommi/web check && pnpm test:integration",
+    "test:e2e": "node tests/acceso.mjs",
+    "test:panel": "node tests/panel.mjs",
+    "db:migrate": "python packages/db/migrar.py",
+    "test:integration": "python packages/db/probar.py"
+  }
+}
