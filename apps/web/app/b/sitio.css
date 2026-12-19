@@ -1,0 +1,68 @@
+body.publico { display:block; padding:0; color:#232820; background:#fcfaf6 }
+main.sitio { --marca:#275449; --tinta:white; display:block; background:transparent; width:min(1120px,91%); min-height:0; margin:auto; padding:0; box-shadow:none; overflow-wrap:anywhere }
+.sitio a { display:inline; color:inherit; text-decoration:underline; text-underline-offset:4px; margin:0 }
+.sitio p { color:#4e524b; margin:10px 0 18px; white-space:pre-line; line-height:1.6 }
+.sitio small { font-size:14px; color:#585c54 }
+.sitio :is(h1,h2) { font-family:Georgia,serif; font-weight:400; letter-spacing:-.045em }
+.sitio h2 { font-size:clamp(30px,4vw,42px) }
+.sitio h3 { font-size:20px; letter-spacing:-.5px; margin:20px 0 6px }
+.sitio .cabecera,.sitio .firma,.sitio nav,.sitio .titulo,.sitio .opciones { display:flex; gap:14px; align-items:center }
+.cabecera { justify-content:space-between; padding:20px 0 }
+.sitio .firma { font:600 22px Georgia,serif; letter-spacing:-.8px; text-decoration:none; gap:9px }
+.sitio .firma span,.sitio .firma img { flex:none; width:40px; height:40px; object-fit:cover; border-radius:50%; background:var(--marca); color:var(--tinta); display:grid; place-items:center; font:italic 26px Georgia,serif }
+.sitio nav { margin-left:auto; gap:28px; padding-right:20px }
+.sitio nav a { display:flex; text-decoration:none }
+.sitio nav a:hover { text-decoration:underline }
+.sitio .boton,.sitio .elegir { display:inline-flex; align-items:center; justify-content:center; gap:18px; padding:0 24px; min-height:48px; background:var(--marca); color:var(--tinta); border-radius:100px; text-decoration:none; font-size:15px; flex:none }
+.sitio .boton span { font-size:20px }
+.sitio .boton:hover { box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 15%, transparent) }
+.sitio .portada { border-radius:30px; background:color-mix(in srgb,var(--marca) 11%,#fffaf4); overflow:hidden; align-items:center; display:grid; grid-template-columns:56% 44% }
+.portada>div { padding:clamp(30px,5vw,64px) 0 clamp(30px,5vw,64px) clamp(30px,5vw,64px) }
+.sitio .rotulo { text-transform:uppercase; font-size:12px; font-weight:700; letter-spacing:2.6px }
+.portada h1 { font-size:clamp(44px,6.5vw,84px); line-height:1.03; margin:16px 0 }
+.portada p { font-size:18px; max-width:420px }
+.portada .boton { margin-top:12px; min-height:54px; padding:0 28px }
+.arte { width:100%; align-self:end }
+.sitio #servicios { padding:clamp(34px,6vw,70px) 4% }
+.sitio .titulo { justify-content:space-between; padding-bottom:24px; flex-wrap:wrap }
+.servicio { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:40px; padding:24px 0; border-top:1px solid #d9d9ce }
+.sitio .servicio h3 { margin:0 0 6px; font-size:21px }
+.sitio .servicio p { margin:4px 0 8px }
+.servicio strong { font-size:19px }
+.sitio .elegir { background:transparent; color:inherit; border:1px solid #989d90 }
+.sitio .elegir:hover,.sitio button[aria-pressed=true] { background:var(--marca); color:var(--tinta); border-color:var(--marca) }
+.sitio footer { display:grid; grid-template-columns:1fr 1fr; gap:7%; border-top:1px solid #d5d7d1; padding:40px 4%; font-size:15px }
+.sitio footer h3:first-child { margin-top:0 }
+.sitio footer a { display:inline-flex; align-items:center; margin-right:12px }
+.sitio .ficha { max-width:690px; padding:clamp(20px,5vw,48px); margin:22px auto 50px; border:1px solid #e4e3da; border-radius:24px; background:white }
+.ficha h1 { font-size:clamp(36px,5vw,50px); margin:16px 0 }
+.ficha fieldset { margin:0; padding:0; border:none; min-width:0 }
+.ficha label { font-size:16px }
+.ficha input:not([type=checkbox]),.ficha select { display:block; width:100%; min-width:0; height:48px; font:inherit; font-weight:400; background:white; color:inherit; border:1px solid #a3a99f; border-radius:12px; margin-top:8px; padding:0 12px }
+.ficha .check { margin:5px 0; font-size:14px }
+.ficha .check input { accent-color:var(--marca) }
+.ficha button { color:inherit; border:1px solid #bec3b9; padding:0 14px }
+.ficha button.boton { border:0 }
+.ficha button:disabled { opacity:.5; cursor:default }
+.ficha .fecha { display:grid; grid-template-columns:46px 1fr 46px; align-items:center; gap:10px; margin:12px 0 }
+.ficha .fecha input[type=date] { margin:0 }
+.fecha button { font-size:19px }
+.ficha .turnos { display:grid; grid-template-columns:repeat(auto-fit,minmax(106px,1fr)); gap:8px; margin:20px 0 }
+.turnos button:hover { border-color:var(--marca) }
+.ficha .resumen { background:color-mix(in srgb,var(--marca) 8%,white); padding:20px; border-radius:16px; margin:20px 0 }
+.resumen p:last-child { margin-bottom:0 }
+.ficha form .boton,.ficha .opciones { margin-top:20px; flex-wrap:wrap }
+@media(max-width:700px) {
+  .sitio nav { display:none }
+  .sitio .firma { font-size:18px }
+  .sitio .cabecera .boton { font-size:14px; gap:6px; padding:0 15px; min-height:44px }
+  .sitio .portada { display:block }
+  .portada>div { padding:26px 24px 0 }
+  .portada p { font-size:16px }
+  .arte { display:block; width:68%; margin:-8px 0 0 auto }
+  .sitio #servicios { padding-inline:4px }
+  .servicio { grid-template-columns:1fr auto; gap:16px }
+  .servicio>div { grid-column:1/-1 }
+  .sitio footer { grid-template-columns:1fr; gap:20px }
+  .ficha .opciones .boton { flex:1 1 auto }
+}

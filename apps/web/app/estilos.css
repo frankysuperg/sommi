@@ -1,0 +1,41 @@
+* { box-sizing:border-box }
+.check { display:flex; gap:10px; align-items:center; min-height:44px }
+.check input { width:20px; height:20px; accent-color:#2856e8; flex:none }
+summary { cursor:pointer; padding:10px 0 }
+body { margin:0; font:16px/1.5 "Segoe UI",Arial,sans-serif; background:#f5f3ee; color:#182044; display:grid; place-items:center; min-height:100svh; padding:20px }
+main { width:min(100%,1020px); background:white; border-radius:32px; box-shadow:0 20px 70px #202e6510; padding:14px }
+aside { padding:24px 16px 0 }
+.marca { display:flex; align-items:center; gap:8px; font-size:31px; font-weight:750; letter-spacing:-1.7px }
+.agenda,.lema { display:none }
+section { padding:44px 16px; display:grid; align-items:center }
+section>* { width:min(100%,358px); margin:auto }
+h1,h2 { font-size:clamp(29px,3vw,36px); line-height:1.14; margin:0; letter-spacing:-1.3px; overflow-wrap:anywhere }
+p { margin:12px 0 32px; color:#56607b }
+label, a, button { font-size:14px; font-weight:600 }
+label { display:block; margin:21px 0 8px }
+input,button { font-family:inherit; border-radius:14px }
+input { font-size:16px; color:inherit; width:100%; padding:0 15px; height:52px; border:1px solid #abb3c7 }
+input::placeholder { color:#69728b }
+:focus-visible { outline:3px solid #426aea; outline-offset:3px }
+button,a { min-height:44px; display:flex; align-items:center; justify-content:center; cursor:pointer }
+button { border:none; color:#56607b; background:none }
+a { color:#204ccc; text-decoration:none; margin-top:8px }
+a:hover { text-decoration:underline }
+.olvido { justify-content:flex-end }
+.clave { position:relative }
+.clave input { padding-right:52px }
+.clave button { position:absolute; right:3px; top:4px; width:44px }
+.primario { background:#2856e8; box-shadow:0 8px 16px #2856e827; color:white; width:100%; height:54px; margin-top:24px; font-size:16px; border-radius:28px; gap:12px }
+.primario:hover { background:#1945cc }
+.primario:disabled { opacity:.75; cursor:wait }
+[role=alert]:not(:empty),.aviso { padding:12px; background:#fff0ee; color:#992b22; margin:12px 0; border-radius:12px; font-size:14px }
+.aviso { background:#e6f6ee; color:#116047 }
+@media(min-width:760px) {
+  main { display:grid; grid-template-columns:48% 52%; min-height:610px }
+  aside { display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(140deg,#edf2ff,#d7e4ff 60%,#e6e4ff); border-radius:22px; padding:32px }
+  .agenda,.lema { display:block }
+  .agenda { width:100%; overflow:visible }
+  .lema { text-align:center }
+  .lema p { margin:12px auto 14px; max-width:300px; color:#404d77 }
+  section { padding:36px }
+}
