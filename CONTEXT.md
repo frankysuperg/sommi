@@ -10,8 +10,8 @@
 > | Producto | SaaS multi-inquilino de agenda y analítica para negocios locales (nombre por definir) |
 > | Nombre en repo/carpeta | `Sommi-Total` (remoto: `frankysuperg/summi`) |
 > | Idioma del producto | Español de México (`es-MX`), moneda MXN |
-> | Estado | Sprint 2: sitio público, reserva sin pago en línea y gestión de citas por enlace (ver §2) |
-> | Actualizado | 2026-12-18 |
+> | Estado | Sprint 4: pagos con simulador local; validación externa en sandbox pendiente |
+> | Actualizado | 2026-12-19 |
 
 ---
 
@@ -41,16 +41,24 @@ inventario, CRM completo, ni sistema de facturación CFDI.
 
 | Hecho | Detalle |
 |---|---|
-| Código | `apps/web/` incluye el panel, el alta asistida, `/b/[slug]`, `/cita`, `/api/reservas` y el worker de correos. `packages/db/` contiene migraciones, `withTenant` y pruebas SQL. Pruebas HTTP en `tests/acceso.mjs`, `tests/panel.mjs` y `tests/reservas.mjs`. |
-| Rama de trabajo | `Documentation`. |
+| Código | `apps/web/` incluye panel, reservas, `/pago`, OAuth/webhooks y worker de pagos y correos. `packages/db/` contiene migraciones, RLS, `withTenant` y pruebas SQL. Las pruebas HTTP están en `tests/`. |
+| Ramas | `Documentation` conserva el diseño; `feat/sprints-0-4` contiene la implementación local. |
 | `README.md` raíz | Arranque local, cuentas ficticias y verificación. |
-| `docs/01`–`05` | Documentos de diseño v0.x en borrador. **Están sin versionar** (`?? docs/` en `git status`). |
-| `inspo_imgs/ui_kit_example.jpg` | Referencia visual "Soft UI Kit" (ver §12). También sin versionar. |
+| `docs/01`–`06` | Documentos de diseño versionados, en borrador. |
+| `inspo_imgs/ui_kit_example.jpg` | Referencia visual "Soft UI Kit" (ver §12), versionada con la implementación. |
 | Remoto | `origin` → `github.com:frankysuperg/summi.git`; `main` ya está publicado en el remoto. |
 | Stack local | PostgreSQL 16, Redis 7 y Mailpit en Docker. Diseño y destinos de producción diferidos: `docs/06-arquitectura.md`. |
 
 En una base local nueva: `docker compose up -d db` y `python packages/db/migrar.py`.
 El ejecutor guarda la huella de cada migración aplicada y no borra ni adopta esquemas anteriores.
+
+`0011` y `0012` implementan checkout y reintentos. El worker de `pnpm jobs:loop`
+vence apartados, consulta al proveedor, concilia, procesa devoluciones y envía a Mailpit.
+Antes de persistir un evento se permiten 6 intentos del aviso; después, solo la cola
+de eventos lo reintenta (8 intentos). Los reembolsos tienen 8 intentos automáticos
+y el dueño puede autorizar un intento adicional por acción con la misma clave.
+Las alertas se consultan en **Pagos**. `pnpm test:panel` incluye `tests/pagos.mjs`
+después de `pnpm build`. Configuración en `README.md`.
 
 ---
 
@@ -400,7 +408,7 @@ Consultar los ADR de `docs/06-arquitectura.md`; el ADR-15 describe el desarrollo
 
 ### Otros huecos conocidos
 - **Nombre del producto por definir** en todos los documentos (repo: Sommi-Total).
-- La operación de altas es por comando local. `pnpm db:demo` prepara `/b/casa-oliva`. Siguen la agenda, los clientes, los movimientos y después Mercado Pago.
+- La operación de altas es por comando local. `pnpm db:demo` prepara `/b/casa-oliva`. Agenda y caja operan en `apps/web/lib/operacion.ts`; pagos locales en `apps/web/lib/mercado.ts`. Falta validar la integración real en sandbox.
 
 ---
 
